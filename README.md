@@ -1,11 +1,24 @@
 # FFXIV Gil Tracker CLI
 
-A small, local-first Python CLI for FFXIV players to track gil income, expenses,
-and market-board flips. Data lives in a JSON file on your machine, and you can
-export everything to CSV. No game assets, no game account required, no network
-calls, and nothing leaves your computer.
+A small, local-first Python command-line tool for FFXIV players who want to keep
+track of their gil income, expenses, and market-board flip profits in one place.
 
-Credit: Built by Asdale Dynamics, LLC.
+If you craft, gather, or flip items on the market board, this CLI helps you
+answer questions like "Am I actually making gil?" and "Where is my gil going?"
+without leaving your computer or handing your data to anyone.
+
+Built as a fan project by Asdale Dynamics, LLC.
+
+## Who this is for
+
+FFXIV players who want a simple, private way to track gil:
+
+- Crafters who want to know if a recipe is profitable after material costs
+- Gatherers tracking sales versus teleport and repair expenses
+- Market-board flippers tracking buy price, sell price, quantity, and ROI
+
+No Square Enix account, no game assets, no network connection, and nothing ever
+leaves your machine. Your data stays in a JSON file on your computer.
 
 ## Usage
 
@@ -41,29 +54,33 @@ python3 giltrack.py export --out gil_history.csv
 
 ## Commands
 
-| Command | Purpose |
-|---------|---------|
-| `income AMOUNT` | Record gil income (`--source`, `--note`) |
-| `expense AMOUNT` | Record gil expense (`--category`, `--note`) |
-| `flip BUY SELL` | Record a market-board flip (`--quantity`, `--item`, `--note`) |
-| `balance` | Show totals and net gil change |
-| `export` | Write all entries to a CSV file |
+| Command | What it does | Useful options |
+|---------|--------------|----------------|
+| `income AMOUNT` | Record gil coming in | `--source`, `--note` |
+| `expense AMOUNT` | Record gil going out | `--category`, `--note` |
+| `flip BUY SELL` | Record a market-board flip | `--quantity`, `--item`, `--note` |
+| `balance` | Show totals and net gil change | — |
+| `export` | Write all entries to a CSV file | `--out` |
 
-Amounts accept commas and an optional `g` suffix (e.g. `50,000g`).
+Amounts accept commas and an optional `g` suffix, so `50000`, `50,000`, and
+`50,000g` all work the same way.
 
-## Data
+## Data and storage
 
-Entries are stored in `giltrack.json` in the folder where you run the CLI.
-Delete or move that file to reset your data. Exports write to CSV via
-`export --out <file.csv>`.
+Entries are saved to `giltrack.json` in the folder where you run the CLI.
+Delete or move that file to reset your data. Use `export` to back up your
+records as CSV at any time. Nothing is uploaded, synced, or shared.
 
 ## Tests
 
-Run the offline test suite for the money math:
+The money math is covered by an offline test suite:
 
 ```bash
 python3 -m pytest
 ```
+
+7 tests pass, covering addition, subtraction, net gil, flip profit, flip ROI,
+gil formatting, and gil parsing.
 
 ## License
 
