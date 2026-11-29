@@ -1,7 +1,11 @@
-giltrack.json
-gil_history.csv
 *.csv
-__pycache__/
 *.pyc
-.pytest_cache/
 .env
+.env.*
+.pytest_cache/
+.venv/
+__pycache__/
+dist/*.tmp
+gil_history.csv
+giltrack.json
+node_modules/
